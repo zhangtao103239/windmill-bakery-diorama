@@ -23,12 +23,12 @@
 
 | 线路 | 地址 | 说明 |
 | --- | --- | --- |
-| **jsDelivr 镜像**（国内通常最快） | https://cdn.jsdelivr.net/gh/zhangtao103239/windmill-bakery-diorama@main/index.html | 直接由 CDN 提供静态文件，无需等待构建 |
-| jsDelivr Fastly 备用 | https://fastly.jsdelivr.net/gh/zhangtao103239/windmill-bakery-diorama@main/index.html | 主线路打不开时换这个 |
-| GitHub Pages | https://zhangtao103239.github.io/windmill-bakery-diorama/ | 海外线路，国内视网络情况可能较慢 |
+| **GitHub Pages（当前线上版）** | https://zhangtao103239.github.io/windmill-bakery-diorama/ | 推送即自动部署；海外及部分国内网络可直接访问，国内速度视运营商而定 |
 | 源仓库 | https://github.com/zhangtao103239/windmill-bakery-diorama | 欢迎 Star / Fork |
+| 国内加速（推荐自行开启，2 分钟） | 见下方 [方案 A：腾讯云 EdgeOne Pages](#方案-a腾讯云-edgeone-pages最推荐约-2-分钟) | 用腾讯云 / 微信登录后一键导入本仓库，即可获得国内节点加速地址 |
 
-> 如果使用 jsDelivr 打开后看到的是旧版本，访问 `https://purge.jsdelivr.net/gh/zhangtao103239/windmill-bakery-diorama@main/` 刷新缓存即可。
+> 💡 **为什么没有直接放 jsDelivr 链接？**
+> jsDelivr 对 GitHub 仓库里的 `.html` 文件会 301 跳转到 `raw.githubusercontent.com`（以 `text/plain` 返回源码而非渲染页面），因此不能作为整站入口。国内访问最稳妥的方式仍是 EdgeOne Pages / Cloudflare Pages 这类静态托管（都免费，且能直接拉取本仓库并自动部署）。
 
 ---
 
@@ -174,34 +174,56 @@ miniature-diorama/
 
 ## 🌏 部署与国内访问建议
 
-本项目是**纯静态站点**（HTML + JS + 本地 vendor），任何静态托管都可以直接部署，无需构建命令、无需环境变量。发布目录 = 仓库根目录。
+本项目是**纯静态站点**（HTML + JS + 本地 vendor），任何静态托管都可以直接部署，无需构建命令、无需环境变量；发布目录 = 仓库根目录。
 
-| 方案 | 国内访问 | 是否需要额外账号 / 备案 | 说明 |
+| 方案 | 国内访问 | 额外要求 | 说明 |
 | --- | --- | --- | --- |
-| **jsDelivr（已可用）** | ⭐⭐⭐⭐ | 不需要 | 直接镜像 GitHub 仓库；`@main/index.html` 即可访问。**已写入上方「在线体验」** |
-| **GitHub Pages（已开启）** | ⭐⭐ | 不需要 | 免费、自动；国内部分网络较慢或不稳定，适合作为源站 |
-| **腾讯云 EdgeOne Pages**（推荐正式托管） | ⭐⭐⭐⭐⭐ | 需要腾讯云账号（微信扫码即可） | 国内节点加速、免费额度充足、自带 `*.edgeone.app` 域名；支持直接拉取 GitHub 仓库或上传文件夹，无需备案 |
-| **Cloudflare Pages** | ⭐⭐⭐ | 需要 Cloudflare 账号 | 连接 GitHub 仓库一键部署，`*.pages.dev` 在国内多数网络可访问，偶有波动 |
-| **Vercel / Netlify** | ⭐ | 需要账号 | `*.vercel.app` 在国内基本不可用，不推荐作为主线路 |
-| **Gitee Pages** | ⭐⭐⭐⭐ | 需要实名认证 | 免费版目前限制较多（且需人工审核），只建议作为备选 |
+| **腾讯云 EdgeOne Pages** ⭐ 推荐 | ⭐⭐⭐⭐⭐ | 腾讯云 / 微信登录（个人免费） | 国内节点加速、免费额度充足、自带 `*.edgeone.app` 域名；可直接拉取 GitHub 仓库自动部署，**无需备案** |
+| **Cloudflare Pages** | ⭐⭐⭐ | Cloudflare 账号（免费） | 连接 GitHub 仓库一键部署，`*.pages.dev` 多数国内网络可访问，偶有波动 |
+| **GitHub Pages**（已开启） | ⭐⭐ | 已配置完成 | 免费自动部署；国内部分网络较慢或不稳定，适合作为源站 |
+| 阿里云 OSS / 腾讯云 COS + CDN | ⭐⭐⭐⭐⭐ | 账号 + 自定义域名需 ICP 备案 | 稳定性最好，但配置成本较高 |
+| Vercel / Netlify | ⭐ | 账号 | `*.vercel.app` 在国内基本不可用，不推荐作为主线路 |
+| Gitee Pages | ⭐⭐⭐⭐ | 实名认证 + 平台审核 | 免费版限制较多、需人工审核，仅作备选 |
 
 ### 方案 A：腾讯云 EdgeOne Pages（最推荐，约 2 分钟）
 
-1. 打开 [EdgeOne Pages 控制台](https://edgeone.cloud.tencent.com/pages)（或搜索「腾讯云 EdgeOne Pages」），用微信 / 腾讯云账号登录
+1. 打开 [EdgeOne Pages 控制台](https://edgeone.cloud.tencent.com/pages)，用微信 / 腾讯云账号登录
 2. 选择 **「从 Git 仓库导入」** → 授权 GitHub → 选择 `zhangtao103239/windmill-bakery-diorama`
-3. 框架预设选 **「静态站点 / 无框架」**，构建命令留空，输出目录填 `.`（根目录）
+3. 框架预设选 **「静态站点 / 无框架（None）」**，构建命令留空，输出目录填 `.`（根目录）
 4. 点击部署，约 30 秒后获得一个 `https://xxx.edgeone.app` 的国内加速地址；之后每次 `git push` 会自动重新部署
-   - 也可以选择「直接上传」，把整个 `miniature-diorama` 文件夹拖进去即可
+   - 不想连 GitHub 也可以选「直接上传」，把整个 `miniature-diorama` 文件夹拖进去即可
 
 ### 方案 B：Cloudflare Pages
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git
 2. 选择本仓库；Framework preset = `None`，Build command 留空，Build output directory = `/`
-3. 保存并部署，得到 `https://windmill-bakery-diorama.pages.dev`
+3. 保存并部署，得到 `https://windmill-bakery-diorama.pages.dev`（可以在项目里绑定自己的域名）
 
-### 方案 C：自建 / 对象存储
+### 方案 C：GitHub Pages（已为你配置好）
 
-把仓库文件上传到阿里云 OSS / 腾讯云 COS 并开启静态网站托管即可；若要绑定自定义域名并走国内 CDN，需要域名完成 ICP 备案。
+- 仓库 `Settings → Pages` 中已设置 `Source: Deploy from a branch → main / (root)`，每次推送到 `main` 会自动重新构建
+- 地址：https://zhangtao103239.github.io/windmill-bakery-diorama/
+- 若想用自定义域名：在 Pages 设置里填 `Custom domain`，并在域名 DNS 里加一条 `CNAME → zhangtao103239.github.io`（建议套 Cloudflare 代理以改善国内访问）
+
+### 方案 D：本地 / 自建服务器
+
+```bash
+git clone https://github.com/zhangtao103239/windmill-bakery-diorama.git
+cd windmill-bakery-diorama
+./serve.sh 8080        # 或 python3 -m http.server 8080
+```
+
+放到任何 Nginx / Caddy 静态目录也可以直接跑，注意 `.js` 需返回 `application/javascript`（默认即是）。
+
+---
+
+## 🩺 常见问题
+
+- **打开是空白 / 一直停在加载动画？** 请确认浏览器支持 WebGL2 且开启了硬件加速；在 `chrome://gpu` / `about:support` 中查看。左下角状态栏若显示 `SwiftShader` 说明当前是软件渲染，帧率会很低但画面依然正确。
+- **双击 `index.html` 打不开？** 因为使用了 ES Module + importmap，浏览器禁止 `file://` 跨源加载，请用 `./serve.sh` 或任意静态服务器访问。
+- **画面偏糊？** 那是「移轴」景深效果（微缩模型的标志性视觉），点底部「移轴」按钮或按 `T` 可关闭。
+- **帧率低？** 页面会自动降低渲染分辨率（左下方显示 `1.00× → 0.80×` 等）；也可以关闭移轴、缩小窗口，或更新显卡驱动以获得完整 GPU 加速。
+- **想要更晚/更早的光线？** 在浏览器控制台里可以直接调 `__diorama.setPreset('night')`、`__diorama.ctx` 等调试句柄做实验。
 
 ---
 
