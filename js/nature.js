@@ -9,8 +9,8 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const FLOWER_COLORS = [0xff7fa8, 0xffd84d, 0xe8504a, 0xfff7ea, 0xb07fe0, 0xff9f4a, 0x7fc8f0, 0xffa6c9];
 
 export const TREES = [
-  { x: -5.0, z: 2.55, s: 1.12, kind: 'round', seed: 11 },
-  { x: -5.15, z: -3.5, s: 0.95, kind: 'round', seed: 23 },
+  { x: -5.3, z: 3.15, s: 1.1, kind: 'round', seed: 11 },
+  { x: -5.35, z: -3.95, s: 0.95, kind: 'round', seed: 23 },
   { x: -0.55, z: -4.55, s: 0.8, kind: 'round', seed: 37 },
   { x: 4.95, z: -3.35, s: 1.05, kind: 'pine', seed: 41 },
   { x: 2.2, z: -4.7, s: 0.85, kind: 'pine', seed: 53 },
@@ -111,7 +111,7 @@ export function buildNature(ctx) {
 
   /* ---------------- bushes ---------------- */
   const bushes = [
-    [-5.92, 1.15, 0.5], [-5.7, -0.72, 0.42], [5.98, 0.35, 0.46], [4.3, -4.45, 0.52],
+    [-6.0, 0.3, 0.48], [-5.75, -1.0, 0.42], [5.98, 0.35, 0.46], [4.3, -4.45, 0.52],
     [0.65, -5.25, 0.46], [-2.35, -4.92, 0.5], [6.02, 1.1, 0.42], [-6.0, -2.1, 0.4],
     [3.45, -2.5, 0.38], [-2.4, 5.95, 0.44], [1.85, 6.15, 0.36],
   ];
@@ -200,17 +200,17 @@ export function buildNature(ctx) {
   const wm = LAYOUT.windmill, cf = LAYOUT.cafe;
   const discs = [
     { x: pond.x, z: pond.z, r: pond.r + 0.32 },
-    { x: wm[0], z: wm[2], r: 2.3 },
-    { x: -4.32, z: 3.72, r: 0.9 }, { x: -5.0, z: 2.55, r: 0.55 },
+    { x: wm[0], z: wm[2], r: 2.55 },
+    { x: -4.32, z: 3.72, r: 0.9 }, { x: -5.3, z: 3.15, r: 0.62 },
     { x: -1.95, z: 5.32, r: 0.26 }, { x: 5.9, z: 0.78, r: 0.26 }, { x: 5.55, z: 5.32, r: 0.28 },
-    { x: -5.15, z: -3.5, r: 0.55 }, { x: -0.55, z: -4.55, r: 0.45 }, { x: 4.95, z: -3.35, r: 0.55 },
+    { x: -5.35, z: -3.95, r: 0.55 }, { x: -0.55, z: -4.55, r: 0.45 }, { x: 4.95, z: -3.35, r: 0.55 },
     { x: 2.2, z: -4.7, r: 0.45 }, { x: 5.55, z: -1.25, r: 0.5 }, { x: 4.05, z: 0.5, r: 0.62 },
     { x: 5.6, z: 5.8, r: 0.6 },
   ];
   const rects = [
     { x0: 0.05, x1: 3.8, z0: -1.5, z1: 1.68 },     // café
     { x0: 0.05, x1: 2.4, z0: 1.6, z1: 2.62 },      // awning footprint
-    { x0: -1.0, x1: 0.45, z0: -1.15, z1: 1.0 },    // oven annex
+    { x0: -0.9, x1: 0.45, z0: -1.15, z1: 1.15 },   // oven lean-to
   ];
   const isFree = (x, z) => {
     if (Math.abs(x) > 6.42 || Math.abs(z) > 6.42) return false;

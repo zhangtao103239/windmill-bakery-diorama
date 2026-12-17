@@ -12,7 +12,7 @@ export const LAYOUT = {
   baseHalf: 7.7,          // wooden plinth half-size
   terrainHalf: 6.7,       // grass slab half-size
   cornerR: 0.7,
-  windmill: [-2.6, 0, -1.2],
+  windmill: [-3.4, 0, -1.05],
   cafe: [1.9, 0, 0.075],
   pond: { x: 4.55, z: 3.8, r: 1.3, waterY: -0.1 },
 };

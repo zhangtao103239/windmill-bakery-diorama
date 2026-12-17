@@ -9,8 +9,9 @@ import {
 export const PLAZA_POINTS = [
   [-2.4, 6.66], [-1.0, 6.68], [0.8, 6.68], [2.85, 6.66],
   [3.3, 5.3], [3.05, 4.35], [3.18, 3.4], [3.05, 2.6], [2.45, 2.12], [1.3, 2.02],
-  [0.1, 2.28], [-0.5, 2.45], [-0.45, 1.55], [-0.6, 0.72], [-1.05, 0.38],
-  [-1.62, 0.62], [-1.9, 1.15], [-1.95, 2.15], [-2.1, 3.1], [-2.5, 3.95], [-2.95, 4.9], [-2.95, 6.0],
+  [0.1, 2.3], [-0.72, 2.1], [-0.9, 1.5], [-1.1, 0.95], [-1.45, 0.55],
+  [-1.95, 0.5], [-2.35, 0.95], [-2.5, 1.55], [-2.45, 2.3], [-2.45, 3.15],
+  [-2.6, 4.0], [-2.95, 4.95], [-2.95, 6.0],
 ];
 
 export function buildGround(ctx) {
@@ -176,13 +177,6 @@ export function buildGround(ctx) {
   const plaza = new THREE.Mesh(plazaGeo, [mats.cobble, mats.cobbleSide]);
   plaza.receiveShadow = true;
   group.add(plaza);
-
-  // stepping stones up to the windmill door
-  const stones = new Kit();
-  for (const [sx, sz, sr] of [[-1.02, 0.42, 0.23], [-0.72, 0.86, 0.19], [-1.25, 0.02, 0.26]]) {
-    stones.cyl('cobbleSide', sr, sr * 1.04, 0.07, 14, sx, 0.02, sz, 0, rng() * 3, 0);
-  }
-  stones.build(group, mats, { noShadow: ['cobbleSide'] });
 
   return group;
 }

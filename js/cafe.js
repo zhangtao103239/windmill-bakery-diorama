@@ -357,46 +357,48 @@ export function buildCafe(ctx) {
     });
   }
 
-  /* ---------------- brick bread-oven annex (connects windmill & café) ---------------- */
+  /* ---------------- brick bread-oven lean-to (on the café's left wall) ---------------- */
   {
-    const ax = -2.175, az = -0.175;
-    // brick block
-    kit.box('brick', 1.35, 2.12, 1.9, ax, 1.06, az);
-    // stone base course
-    kit.box('stone', 1.39, 0.22, 1.94, ax, 0.11, az);
+    const ax = -2.04, az = -0.175;
+    const W = 1.16, D = 1.9;
+    // brick block + stone base course
+    kit.box('brick', W, 2.12, D, ax, 1.06, az);
+    kit.box('stone', W + 0.04, 0.22, D + 0.04, ax, 0.11, az);
     // shed roof, sloping up toward the café
     const ang = 0.168;
-    kit.box('roofTile', 1.62, 0.1, 2.16, ax, 2.41, az, 0, 0, ang);
-    kit.box('woodTrim', 1.6, 0.09, 2.14, ax, 2.33, az, 0, 0, ang);
-    kit.box('woodDark', 0.08, 0.16, 2.18, -2.96, 2.2, az);
-    // brick oven mouth on the front face (z = az + 0.95 = 0.775)
-    const fz = az + 0.95 + 0.012;
-    const ob = mat4(ax - 0.12, 0.86, fz);
+    kit.box('roofTile', W + 0.16, 0.1, D + 0.26, ax, 2.41, az, 0, 0, ang);
+    kit.box('woodTrim', W + 0.14, 0.09, D + 0.24, ax, 2.33, az, 0, 0, ang);
+    kit.box('woodDark', 0.08, 0.16, D + 0.28, ax - W / 2 - 0.1, 2.2, az);
+    // brick oven mouth on the front face
+    const fz = az + D / 2 + 0.012;
+    const ob = mat4(ax + 0.02, 0.86, fz);
     kit.add('stone', archFrameGeo(0.48, 0.54, 0.1), ob.clone().multiply(mat4(0, -0.1, 0.02)));
     kit.add('ovenGlow', shapeGeoNormalized(archShape(0.48, 0.54), 0.48, 0.54), ob.clone().multiply(mat4(0, 0, 0.032)));
-    // arch bricks suggestion
     for (let i = 0; i < 7; i++) {
       const a = Math.PI * (0.08 + 0.84 * (i / 6));
       kit.add('brickDark', new THREE.BoxGeometry(0.1, 0.09, 0.06),
         ob.clone().multiply(mat4(Math.cos(a) * 0.34, 0.3 + Math.sin(a) * 0.34, 0.025, 0, 0, a - Math.PI / 2)));
     }
     // oven shelf with loaves
-    kit.box('stone', 1.0, 0.08, 0.32, ax - 0.05, 0.78, fz + 0.09);
+    kit.box('stone', 0.86, 0.08, 0.3, ax + 0.02, 0.78, fz + 0.09);
     for (let i = 0; i < 3; i++) {
-      kit.sphere(i === 1 ? 'breadMid' : 'breadCrust', 0.115, ax - 0.33 + i * 0.29, 0.9, fz + 0.09, 1.2, 0.78, 1.0, 10, 8);
-      kit.sphere('breadLight', 0.055, ax - 0.33 + i * 0.29, 0.94, fz + 0.11, 1.2, 0.6, 1.0, 8, 6);
+      const lx = ax + 0.02 + (i - 1) * 0.23;
+      kit.sphere(i === 1 ? 'breadMid' : 'breadCrust', 0.105, lx, 0.9, fz + 0.09, 1.2, 0.78, 1.0, 10, 8);
+      kit.sphere('breadLight', 0.05, lx, 0.94, fz + 0.11, 1.2, 0.6, 1.0, 8, 6);
     }
-    // firewood stack on the right of the oven
+    // firewood stacked at the left front corner (3 rows)
+    const fx0 = ax - 0.5;
     for (let row = 0; row < 3; row++) {
-      for (let i = 0; i < 3 - row; i++) {
+      const n = row === 2 ? 1 : 2;
+      for (let i = 0; i < n; i++) {
         kit.cyl(row === 1 ? 'woodMid' : 'trunk', 0.055, 0.06, 0.42, 8,
-          ax + 0.5 + i * 0.105 + row * 0.05, 0.3 + row * 0.095, fz + 0.02, Math.PI / 2, 0, 0, );
+          fx0 + i * 0.112 + (row === 1 ? 0.056 : 0), 0.3 + row * 0.095, fz + 0.07, Math.PI / 2, 0, 0);
       }
     }
     // stove pipe
-    kit.cyl('iron', 0.07, 0.07, 0.62, 8, ax - 0.32, 2.83, az - 0.5);
-    kit.cone('iron', 0.14, 0.12, 8, ax - 0.32, 3.2, az - 0.5);
-    ctx.smokeSources.push({ x: O[0] + ax - 0.32, y: 3.3, z: O[2] + az - 0.5, scale: 0.55, rate: 0.7 });
+    kit.cyl('iron', 0.07, 0.07, 0.56, 8, ax - 0.26, 2.66, az - 0.5);
+    kit.cone('iron', 0.14, 0.12, 8, ax - 0.26, 2.99, az - 0.5);
+    ctx.smokeSources.push({ x: O[0] + ax - 0.26, y: 3.08, z: O[2] + az - 0.5, scale: 0.55, rate: 0.7 });
   }
 
   const meshList = kit.build(group, mats, {

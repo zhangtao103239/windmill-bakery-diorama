@@ -198,6 +198,8 @@ export function buildWindmill(ctx) {
   // lower row (flowers on the visible faces)
   addTowerWindow(ctx, kit, 0, 1.46, 0.5, 0.8, { flowerBox: true });
   addTowerWindow(ctx, kit, 45, 1.46, 0.5, 0.8, { flowerBox: true });
+  addTowerWindow(ctx, kit, 90, 1.46, 0.5, 0.8, { flowerBox: true });
+  addTowerWindow(ctx, kit, 135, 1.46, 0.5, 0.8, { flowerBox: false });
   addTowerWindow(ctx, kit, 180, 1.46, 0.5, 0.8, { flowerBox: false });
   addTowerWindow(ctx, kit, 225, 1.46, 0.5, 0.8, { flowerBox: false });
   addTowerWindow(ctx, kit, 270, 1.46, 0.5, 0.8, { flowerBox: true });
@@ -234,16 +236,20 @@ export function buildWindmill(ctx) {
     addWallLantern(kit, mat4(0.6, 3.28, ap + 0.03, 0, 0, 0));
   }
 
-  /* -- ladder leaning on the gallery (left / -X side) -- */
+  /* -- ladder leaning on the gallery (front-left face) -- */
   {
-    const topY = 2.8, topX = -2.56, botX = -3.72, halfW = 0.27;
-    for (const s of [-1, 1]) {
-      kit.beam('woodMid', new THREE.Vector3(topX, topY, s * halfW), new THREE.Vector3(botX, 0.05, s * halfW), 0.06, 0.065);
-    }
+    const a = -Math.PI / 4;
+    const dx = Math.sin(a), dz = Math.cos(a);      // outward normal of the -45° face
+    const px = Math.cos(a), pz = -Math.sin(a);     // along the face
+    const T = new THREE.Vector3(dx * 2.5, 2.86, dz * 2.5);
+    const B = new THREE.Vector3(dx * 3.62, 0.05, dz * 3.62);
+    const halfW = 0.27;
+    const side = (p, s) => new THREE.Vector3(p.x + px * halfW * s, p.y, p.z + pz * halfW * s);
+    for (const s of [-1, 1]) kit.beam('woodMid', side(T, s), side(B, s), 0.06, 0.065);
     for (let i = 0; i < 6; i++) {
       const t = 0.12 + i * 0.145;
-      const x = topX + (botX - topX) * t, y = topY * (1 - t) + 0.05 * t;
-      kit.box('woodMid', 0.055, 0.045, halfW * 2, x, y, 0);
+      const c = T.clone().lerp(B, t);
+      kit.beam('woodMid', side(c, -1), side(c, 1), 0.05, 0.05);
     }
   }
 
