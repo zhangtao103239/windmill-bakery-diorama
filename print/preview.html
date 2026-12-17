@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风车面包坊 · 3D 打印套件预览（A1 mini）</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1220; color: #f4ecdd;
+    font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+  .hud { position: fixed; z-index: 5; pointer-events: none; }
+  .title { top: 18px; left: 22px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .title div:first-child { font-size: 11px; letter-spacing: .22em; color: #ffcf8f; margin-bottom: 6px; }
+  .title h1 { margin: 0; font-size: 26px; letter-spacing: .06em; font-weight: 700; }
+  .title p { margin: 6px 0 0; font-size: 12px; color: rgba(255,240,220,.75); letter-spacing: .05em; }
+  .dock { bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px;
+    padding: 6px; border-radius: 999px; background: rgba(16,20,34,.6); border: 1px solid rgba(255,240,220,.16);
+    backdrop-filter: blur(12px); pointer-events: auto; }
+  .dock button { appearance: none; border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px;
+    background: transparent; color: rgba(255,240,220,.85); font-size: 13px; font-family: inherit; }
+  .dock button:hover { background: rgba(255,255,255,.1); }
+  .dock button.active { background: linear-gradient(180deg, #ffe0a8, #f3ab54); color: #35200a; font-weight: 700; }
+  .legend { right: 20px; top: 18px; font-size: 11px; line-height: 1.7; text-align: right;
+    color: rgba(255,240,220,.75); background: rgba(14,18,30,.55); padding: 10px 14px; border-radius: 12px;
+    border: 1px solid rgba(255,240,220,.12); backdrop-filter: blur(10px); }
+  .legend b { color: #ffd79c; font-weight: 600; }
+  .noUI .hud { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud title">
+  <div>PRINT KIT · SINGLE COLOUR · BAMBU LAB A1 MINI</div>
+  <h1>风车面包坊 · 可打印套件</h1>
+  <p>20 件 / 16 个 STL · 单色 PLA · 涂装示意（真实打印为单色）</p>
+</div>
+<div class="hud legend" id="legend">
+  <div><b>01</b> 底座 ×1 &nbsp; <b>02</b> 塔身 ×1 &nbsp; <b>03</b> 观景台 ×1</div>
+  <div><b>04</b> 顶帽 ×1 &nbsp; <b>05</b> 轴销 ×1 &nbsp; <b>06</b> 叶片 ×1</div>
+  <div><b>07</b> 木梯 ×1 &nbsp; <b>08</b> 咖啡馆 ×1 &nbsp; <b>09</b> 屋面板 ×2</div>
+  <div><b>10</b> 脊瓦 ×1 &nbsp; <b>11</b> 烟囱 ×1 &nbsp; <b>12</b> 烤炉 ×1</div>
+  <div><b>13</b> 松树 ×2 &nbsp; <b>14</b> 圆树 ×3 &nbsp; <b>15</b> 圆桌 ×1 &nbsp; <b>16</b> 遮阳伞 ×1</div>
+</div>
+<div class="hud dock">
+  <button id="modePaint" class="active">涂装示意色</button>
+  <button id="modeFlat">单色 PLA</button>
+  <button id="btnSpin" class="active">自动旋转</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+const params = new URLSearchParams(location.search);
+if (params.has('noUI')) document.body.classList.add('noUI');
+const flatMode = params.has('flat');
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x141b2c);
+scene.fog = new THREE.Fog(0x141b2c, 520, 980);
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 1, 2500);
+const CENTER = new THREE.Vector3(0, 44, 0);
+camera.position.set(165, 235, -225);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.copy(CENTER);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.7;
+controls.minDistance = 90;
+controls.maxDistance = 650;
+controls.maxPolarAngle = 1.52;
+controls.enablePan = false;
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xdcecff, 0x4b3b2c, 0.85));
+const sun = new THREE.DirectionalLight(0xfff3dc, 2.6);
+sun.position.set(-150, 230, -170);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+const sc = sun.shadow.camera;
+sc.left = -140; sc.right = 140; sc.top = 140; sc.bottom = -140; sc.near = 10; sc.far = 700;
+sun.shadow.bias = -0.0006;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x9fc0ff, 0.7);
+rim.position.set(150, 90, 180);
+scene.add(rim);
+
+/* ground catcher */
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(460, 64),
+  new THREE.MeshStandardMaterial({ color: 0x1c2538, roughness: 0.95 }),
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.4;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* assembled kit — geometry is Z-up, three is Y-up: rotate the whole kit */
+const root = new THREE.Group();
+root.rotation.x = -Math.PI / 2;
+scene.add(root);
+
+const meshes = [];
+const flatMaterial = new THREE.MeshStandardMaterial({ color: 0xe6dcc6, roughness: 0.86 });
+const loader = new STLLoader();
+
+async function load() {
+  const asm = await (await fetch('./assembly.json')).json();
+  for (const p of asm.parts) {
+    const buf = await (await fetch(`./stl/${p.file}`)).arrayBuffer();
+    const geo = loader.parse(buf);
+    const painted = new THREE.MeshStandardMaterial({ color: new THREE.Color(p.paint), roughness: 0.78, metalness: 0.0 });
+    for (const m16 of p.matrices) {
+      const mesh = new THREE.Mesh(geo, flatMode ? flatMaterial : painted);
+      mesh.applyMatrix4(new THREE.Matrix4().fromArray(m16));
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData.painted = painted;
+      mesh.name = p.key;
+      root.add(mesh);
+      meshes.push(mesh);
+    }
+  }
+  window.__preview.ready = true;
+}
+
+function setMode(flat) {
+  for (const m of meshes) m.material = flat ? flatMaterial : m.userData.painted;
+  document.getElementById('modePaint').classList.toggle('active', !flat);
+  document.getElementById('modeFlat').classList.toggle('active', flat);
+}
+document.getElementById('modePaint').addEventListener('click', () => setMode(false));
+document.getElementById('modeFlat').addEventListener('click', () => setMode(true));
+if (flatMode) setMode(true);
+const btnSpin = document.getElementById('btnSpin');
+btnSpin.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  btnSpin.classList.toggle('active', controls.autoRotate);
+});
+
+if (params.has('cam')) {
+  const c = params.get('cam').split(',').map(Number);
+  camera.position.set(c[0], c[1], c[2]);
+  if (params.has('target')) {
+    const t = params.get('target').split(',').map(Number);
+    controls.target.set(t[0], t[1], t[2]);
+  }
+  controls.autoRotate = false;
+  btnSpin.classList.remove('active');
+  controls.update();
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+window.__preview = { scene, camera, controls, renderer, setMode, ready: false };
+load();
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

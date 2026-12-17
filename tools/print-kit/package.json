@@ -1,0 +1,14 @@
+{
+  "name": "windmill-bakery-print-kit",
+  "private": true,
+  "type": "module",
+  "description": "JSCAD CSG model of the 风车面包坊 diorama for single-colour FDM printing (Bambu Lab A1 mini)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@jscad/3mf-serializer": "^2.1.17",
+    "@jscad/modeling": "^2.13.0",
+    "@jscad/stl-serializer": "^2.1.23"
+  }
+}

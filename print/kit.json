@@ -1,0 +1,304 @@
+{
+  "title": "风车面包坊 · 3D 打印套件（单色 / Bambu Lab A1 mini）",
+  "generator": "JSCAD v2 CSG (@jscad/modeling) — real boolean solids, watertight STL",
+  "scale": "1 three.js unit = 10 mm",
+  "buildVolume": "180 × 180 × 180 mm",
+  "baseSize": "162 × 162 mm",
+  "nozzle": "0.4 mm",
+  "layer": "0.16 – 0.20 mm",
+  "filament": "PLA / PETG（单色，后续涂装）；建议 3 圈壁 + 15% 螺旋或闪电填充",
+  "partsTotal": 20,
+  "files": 16,
+  "trianglesTotal": 49408,
+  "warnings": 0,
+  "parts": [
+    {
+      "index": "01",
+      "key": "base",
+      "file": "01_base.stl",
+      "title": "底座（木台 + 地形 + 池塘凹槽 + 围栏 + 灌木）",
+      "qty": 1,
+      "paint": "#e9e2d2",
+      "plate": 1,
+      "note": "平放，无需支撑（围栏/灌木/石岸均为垂直壁或 45° 内斜坡）。",
+      "size": [
+        162,
+        162,
+        28.6
+      ],
+      "volumeCm3": 424.8,
+      "triangles": 22505,
+      "fits": true
+    },
+    {
+      "index": "02",
+      "key": "tower",
+      "file": "02_tower.stl",
+      "title": "风车塔身（八面凹窗 + 地面拱门 + 观景门）",
+      "qty": 1,
+      "paint": "#e9dcc4",
+      "plate": 2,
+      "note": "竖直站立打印，无需支撑（锥度约 6°；窗框浮雕 <45°）。",
+      "size": [
+        38.5,
+        38.5,
+        45.2
+      ],
+      "volumeCm3": 37.6,
+      "triangles": 10469,
+      "fits": true
+    },
+    {
+      "index": "03",
+      "key": "gallery",
+      "file": "03_gallery.stl",
+      "title": "风车观景台环（甲板 + 栏杆，套在塔身上）",
+      "qty": 1,
+      "paint": "#a9743f",
+      "plate": 2,
+      "note": "平放（甲板贴床），围栏朝上打印，无需支撑。",
+      "size": [
+        48.7,
+        48.6,
+        8.2
+      ],
+      "volumeCm3": 2.7,
+      "triangles": 2492,
+      "fits": true
+    },
+    {
+      "index": "04",
+      "key": "cap",
+      "file": "04_cap.stl",
+      "title": "风车顶帽（尖顶 + 宝顶 + 轴座）",
+      "qty": 1,
+      "paint": "#3d5266",
+      "plate": 2,
+      "note": "尖顶朝上打印，锥面约 38° 悬垂，无需支撑。",
+      "size": [
+        31.2,
+        31.2,
+        27.8
+      ],
+      "volumeCm3": 6.4,
+      "triangles": 738,
+      "fits": true
+    },
+    {
+      "index": "05",
+      "key": "axle",
+      "file": "05_axle.stl",
+      "title": "轴销（顶帽 ↔ 叶片）",
+      "qty": 1,
+      "paint": "#cfa158",
+      "plate": 2,
+      "note": "按导出姿态竖直打印（大方片贴床 + 45° 过渡），无需支撑。",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "volumeCm3": 0.8,
+      "triangles": 76,
+      "fits": true
+    },
+    {
+      "index": "06",
+      "key": "sails",
+      "file": "06_sails.stl",
+      "title": "风车叶片（平放四叶格栅轮）",
+      "qty": 1,
+      "paint": "#f0e3c8",
+      "plate": 2,
+      "note": "整片平放打印，无需支撑（帆布 0.9 mm，格栅凸起至 2.0 mm）。",
+      "size": [
+        64.1,
+        64.1,
+        4.3
+      ],
+      "volumeCm3": 2.3,
+      "triangles": 2700,
+      "fits": true
+    },
+    {
+      "index": "07",
+      "key": "ladder",
+      "file": "07_ladder.stl",
+      "title": "木梯（平放，斜靠观景台）",
+      "qty": 1,
+      "paint": "#a9743f",
+      "plate": 3,
+      "note": "平放打印，无需支撑。",
+      "size": [
+        7.3,
+        30.5,
+        1.6
+      ],
+      "volumeCm3": 0.2,
+      "triangles": 228,
+      "fits": true
+    },
+    {
+      "index": "08",
+      "key": "cafe",
+      "file": "08_cafe.stl",
+      "title": "面包坊主体（半木墙 + 凹入橱窗/拱门/圆窗 + 面包）",
+      "qty": 1,
+      "paint": "#f2e6cf",
+      "plate": 2,
+      "note": "背墙贴床平躺打印（山墙轮廓朝上），凹窗与浮雕在顶层，无需支撑。",
+      "size": [
+        38.4,
+        38.5,
+        34.9
+      ],
+      "volumeCm3": 35.8,
+      "triangles": 4789,
+      "fits": true
+    },
+    {
+      "index": "09",
+      "key": "roofSlab",
+      "file": "09_roofSlab.stl",
+      "title": "屋面瓦片（两片对接，含瓦楞台阶）",
+      "qty": 2,
+      "paint": "#c56a45",
+      "plate": 2,
+      "note": "平放打印（底面贴床、瓦面朝上）—— 打印 2 片。",
+      "size": [
+        26.8,
+        36.5,
+        4.3
+      ],
+      "volumeCm3": 3,
+      "triangles": 162,
+      "fits": true
+    },
+    {
+      "index": "10",
+      "key": "ridge",
+      "file": "10_ridge.stl",
+      "title": "屋脊瓦（半圆盖）",
+      "qty": 1,
+      "paint": "#a64f30",
+      "plate": 2,
+      "note": "平放打印（平底贴床），无需支撑。",
+      "size": [
+        4.2,
+        2.1,
+        37
+      ],
+      "volumeCm3": 0.3,
+      "triangles": 72,
+      "fits": true
+    },
+    {
+      "index": "11",
+      "key": "chimney",
+      "file": "11_chimney.stl",
+      "title": "烟囱（砖带 + 双烟囱帽）",
+      "qty": 1,
+      "paint": "#b55c44",
+      "plate": 2,
+      "note": "竖直打印，无需支撑。",
+      "size": [
+        6.3,
+        6.3,
+        20.7
+      ],
+      "volumeCm3": 0.5,
+      "triangles": 580,
+      "fits": true
+    },
+    {
+      "index": "12",
+      "key": "oven",
+      "file": "12_oven.stl",
+      "title": "砖砌烤炉耳房（凹入拱形炉口 + 面包 + 烟管）",
+      "qty": 1,
+      "paint": "#b55c44",
+      "plate": 2,
+      "note": "竖直打印，无需支撑（搁板带 45° 斜撑，炉口带凹腔）。",
+      "size": [
+        9.8,
+        21.9,
+        30.6
+      ],
+      "volumeCm3": 4,
+      "triangles": 1191,
+      "fits": true
+    },
+    {
+      "index": "13",
+      "key": "pine",
+      "file": "13_pine.stl",
+      "title": "松树（免支撑叠锥）",
+      "qty": 2,
+      "paint": "#3f6e55",
+      "plate": 3,
+      "note": "竖直打印，无需支撑（锥层约 34° 悬垂）—— 打印 2 棵。",
+      "size": [
+        15.2,
+        15,
+        32
+      ],
+      "volumeCm3": 1.4,
+      "triangles": 480,
+      "fits": true
+    },
+    {
+      "index": "14",
+      "key": "round",
+      "file": "14_round.stl",
+      "title": "圆冠树（免支撑水滴形）",
+      "qty": 3,
+      "paint": "#6f9d54",
+      "plate": 3,
+      "note": "竖直打印，无需支撑（最大悬垂约 37°）—— 打印 3 棵。",
+      "size": [
+        16.6,
+        16.6,
+        30.2
+      ],
+      "volumeCm3": 2.7,
+      "triangles": 448,
+      "fits": true
+    },
+    {
+      "index": "15",
+      "key": "table",
+      "file": "15_table.stl",
+      "title": "咖啡圆桌（倒扣打印）",
+      "qty": 1,
+      "paint": "#b98452",
+      "plate": 3,
+      "note": "倒扣打印（桌面贴床，底座朝上），无需支撑。",
+      "size": [
+        9.4,
+        9.4,
+        9.3
+      ],
+      "volumeCm3": 0.2,
+      "triangles": 416,
+      "fits": true
+    },
+    {
+      "index": "16",
+      "key": "parasol",
+      "file": "16_parasol.stl",
+      "title": "遮阳伞（伞面贴床，伞杆朝上）",
+      "qty": 1,
+      "paint": "#d9534a",
+      "plate": 3,
+      "note": "伞顶面朝下平放打印（伞面贴床），伞杆末端带 45° 喇叭脚，无需支撑。",
+      "size": [
+        19.6,
+        19.6,
+        14.6
+      ],
+      "volumeCm3": 0.7,
+      "triangles": 524,
+      "fits": true
+    }
+  ]
+}

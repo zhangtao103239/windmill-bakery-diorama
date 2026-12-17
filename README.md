@@ -54,6 +54,8 @@
 - 带 4× MSAA 的 HDR 渲染目标 → `UnrealBloomPass`（窗灯 / 灯泡辉光）→ **自定义移轴景深 Shader**（景深带内清晰、上下边缘与左右两侧柔和虚化）→ `OutputPass`（ACES 色调映射 + sRGB）
 -  vignette、饱和度与暖色调微调；移轴效果可一键开关
 
+**🖨️ 可 3D 打印（A1 mini）** — 见下方[打印套件章节](#️-3d-打印套件bambu-lab-a1-mini--单色)：JSCAD 布尔 CSG 重建、16 个 STL / 20 件、免支撑、三盘 3MF、附装配与涂装指南
+
 **⚡ 为真实 GPU 优化的渲染管线**
 
 - 使用 `WebGLRenderer({ powerPreference: 'high-performance' })`，默认走硬件加速 WebGL2
@@ -80,6 +82,29 @@
 | ![白天](docs/day.jpg) | ![黄昏](docs/sunset.jpg) | ![夜晚](docs/night.jpg) |
 
 > 截图由无头 Chromium（SwiftShader 软件渲染）自动生成，仅用于验证与展示；**实际浏览时由你的 GPU 硬件加速渲染**，左下角状态栏会显示真实显卡型号（如 `Mali-G76 · 60 FPS`）。
+
+---
+
+## 🖨️ 3D 打印套件（Bambu Lab A1 mini · 单色）
+
+同一套场景还重做成了一份**单色 FDM 打印套件**：用 **JSCAD v2 真实布尔 CSG** 建模（凹入的窗与拱门、真实池塘凹槽、每个零件都是水密实体），共 **16 个 STL / 20 件**，底座 162 × 162 mm，全部**免支撑**，分 3 盘并附排好盘的 3MF。打印后自己涂装即可。
+
+[![打印套件装配预览（涂装示意）](docs/print-preview.jpg)](print/README.md)
+
+- **单件 STL**：[`print/stl/`](print/stl/)（`01_base.stl` … `16_parasol.stl`）
+- **排好盘的 3MF**：[`plate1_base.3mf`](print/plate1_base.3mf)、[`plate2_windmill_cafe.3mf`](print/plate2_windmill_cafe.3mf)、[`plate3_garden.3mf`](print/plate3_garden.3mf)
+- **在线预览**（涂装示意色 / 单色 PLA 切换）：[`print/preview.html`](print/preview.html)（启动本地服务后访问 `http://localhost:8130/print/preview.html`）
+- **清单数据**：[`print/kit.json`](print/kit.json)（每件尺寸、体积、三角面数）
+- **打印参数 / 装配步骤 / 涂装色卡**：[`print/README.md`](print/README.md)
+- **重新生成**：`cd tools/print-kit && npm install && node build.mjs`（约 16 秒；JSCAD 源码 [`tools/print-kit/model.mjs`](tools/print-kit/model.mjs)）
+
+| 盘 | 3MF | 内容 | 占床 |
+| --- | --- | --- | --- |
+| 1 | `plate1_base.3mf` | 底座（含池塘、围栏、灌木、石岸） | 180 × 170 mm |
+| 2 | `plate2_windmill_cafe.3mf` | 塔身、观景台、顶帽、轴销、叶片、咖啡馆、屋面板 ×2、脊瓦、烟囱、烤炉 | 180 × 126 mm |
+| 3 | `plate3_garden.3mf` | 松树 ×2、圆树 ×3、木梯、圆桌、遮阳伞 | 180 × 39 mm |
+
+> 建议：0.4 喷嘴 / 0.16–0.20 mm 层高 / 3 圈壁 / 10–15% 闪电或螺旋填充 / 全部免支撑；总耗材约 170–220 g，约 8–12 小时。打印版为可打印性做了加粗与造型简化（圆树改水滴形免支撑、去掉了草丛小花等微细节），详见 [`print/README.md`](print/README.md)。
 
 ---
 
@@ -139,7 +164,9 @@ miniature-diorama/
 │   ├── sky.js            # 天空穹顶 Shader、太阳/月亮、星空、灯光与三套氛围预设及平滑过渡
 │   └── post.js           # 后处理链：MSAA HDR → Bloom → 移轴/调色 Shader → ACES 输出
 ├── vendor/               # Three.js r160（three.module.js + 用到的 addons，MIT）
-├── docs/                 # README 截图
+├── print/                # 3D 打印套件：stl/、三盘 3MF、preview.html、kit.json、README.md
+├── tools/print-kit/      # JSCAD 参数化 CSG 打印模型源码 + 构建脚本（npm install && node build.mjs）
+├── docs/                 # README 截图（含打印套件预览图）
 └── LICENSE               # MIT
 ```
 
